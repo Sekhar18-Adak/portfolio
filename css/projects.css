@@ -1,0 +1,36 @@
+.projects-main { min-height: calc(100vh - 146px); padding-block: 35px 55px; }
+.project-intro { padding-block: 8px 32px; }
+.back-link { display: inline-block; font-size: 13px; color: var(--muted); margin-bottom: 29px; }
+.back-link:hover, .details-button:hover { color: var(--accent); }
+.project-intro h1 { margin: 10px 0 8px; font-size: clamp(42px, 6vw, 72px); }
+.project-intro p { font-size: 18px; color: var(--muted); }
+.project-toolbar { border-block: 1px solid var(--line); padding-block: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter { border: 1px solid #303b47; color: var(--muted); background: #141a22; border-radius: 7px; padding: 7px 13px; font-size: 13px; cursor: pointer; }
+.filter:hover { border-color: #527367; color: var(--text); }
+.filter.active { color: var(--accent); background: #142b24; border-color: #376450; }
+.project-count { color: var(--dim); font: 11px var(--mono); letter-spacing: 1px; white-space: nowrap; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.project-card { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; overflow: hidden; transition: border-color .2s, transform .2s; scroll-margin-top: 90px; }
+.project-card[hidden] { display: none; }
+.project-card:hover { border-color: #3d5952; transform: translateY(-3px); }
+.project-art { position: relative; height: 145px; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); background-color: #101c22; background-image: linear-gradient(#2b41464d 1px, transparent 1px), linear-gradient(90deg, #2b41464d 1px, transparent 1px); background-size: 24px 24px; color: var(--accent); }
+.art-ai { color: #a7a0f6; background-color: #1b192d; background-image: linear-gradient(#514a6b4d 1px, transparent 1px), linear-gradient(90deg, #514a6b4d 1px, transparent 1px); }
+.art-markets { color: #81c2ff; background-color: #152334; background-image: linear-gradient(#3456754d 1px, transparent 1px), linear-gradient(90deg, #3456754d 1px, transparent 1px); }
+.art-web { color: #e7ae77; background-color: #2b211c; background-image: linear-gradient(#624b354d 1px, transparent 1px), linear-gradient(90deg, #624b354d 1px, transparent 1px); }
+.art-icon { width: 64px; height: 64px; border: 1px solid currentColor; border-radius: 16px; background: #0a0d1280; display: grid; place-items: center; box-shadow: 0 0 32px #0004; }
+.art-icon svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.art-number { position: absolute; bottom: 11px; right: 13px; font: 10px var(--mono); letter-spacing: 1px; opacity: .75; }
+.project-content { padding: 22px; }
+.project-content h2 { font-size: 25px; margin: 5px 0 7px; }
+.project-content p { color: var(--muted); font-size: 15px; }
+.project-content .tags { margin-top: 14px; }
+.project-links { display: flex; gap: 18px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 12px; }
+.details-button { border: 0; padding: 0; background: transparent; color: var(--text); cursor: pointer; font-size: 14px; font-weight: 600; text-align: left; }
+.project-dialog .tags { margin: 0 0 20px; }
+.project-dialog .dialog-content > .button { margin: 0 5px 5px 0; }
+@media (max-width: 700px) {
+  .project-grid { grid-template-columns: 1fr; }
+  .projects-main { padding-block: 24px 35px; }
+  .project-toolbar { align-items: start; flex-direction: column; }
+}
