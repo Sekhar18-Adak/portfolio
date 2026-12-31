@@ -4,7 +4,7 @@ A static portfolio built with HTML, CSS and JavaScript.
 
 ## Open the site
 
-Open `index.html` in your browser. The project library and contact form preview are linked from the homepage.
+Open `index.html` in your browser. The project library and contact form are linked from the homepage.
 
 ## Files
 
@@ -15,6 +15,6 @@ Open `index.html` in your browser. The project library and contact form preview 
 - `js/main.js` and `js/projects.js` handle browser interactions.
 - `assets/resume.pdf` is the resume opened by **View resume**.
 
-The contact form is a visual preview. Its send button is disabled and no messages are transmitted. Visitors can use the email link to contact you.
+The contact form submits to Web3Forms using the access key in `contact/index.html`. Visitors can also use the email link to contact you.
 
 The hero alternates between market and development views. Visitors can switch views manually or pause motion. Reduced-motion preferences are respected by default.
