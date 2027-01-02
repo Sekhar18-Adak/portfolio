@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0d12">
-  <meta name="description" content="Sekhar Adak's portfolio — backend development, AI projects and market analysis.">
-  <title>Sekhar Adak — Backend Developer & Trader</title>
+  <meta name="description" content="Sekhar Adak's portfolio — backend development and AI projects.">
+  <title>Sekhar Adak — Backend Developer &amp; AI Engineer</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
   <script src="js/main.js" defer></script>
@@ -26,34 +26,25 @@
   </div></header>
   <main id="main">
     <section class="hero" id="overview">
-      <canvas class="hero-background" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="eyebrow"><span class="signal-dot"></span> PORTFOLIO / SEKHAR ADAK</div>
-        <h1>Sekhar Adak<span>.</span><br><span class="hero-title-accent"><span data-role-text aria-hidden="true">Backend Developer</span><span class="sr-only">Backend Developer and Market Enthusiast</span><noscript><span aria-hidden="true"> &amp; Market Enthusiast</span></noscript></span></h1>
-        <p class="hero-description">Backend developer and trader pursuing a B.Tech in Computer Science & Engineering at Haldia Institute of Technology.</p>
+        <h1>Sekhar Adak<span>.</span><br><span class="sr-only">Backend Developer and AI Engineer</span><span class="hero-title-accent" data-role-text aria-hidden="true">Backend Developer</span></h1>
+        <p class="hero-description">Backend developer and AI engineer pursuing a B.Tech in Computer Science & Engineering at Haldia Institute of Technology.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="projects/index.html">Explore projects <span aria-hidden="true">↗</span></a>
           <a class="button button-secondary" href="#experience">View experience <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-meta"><span><i></i> Haldia, West Bengal</span><span><i></i> B.Tech CSE · 2024–2028</span></div>
       </div>
-      <div class="hero-showcase">
-        <div class="showcase-stage"><div class="showcase-rotor">
-      <div class="terminal showcase-face showcase-front" aria-label="Illustrative market workspace">
-        <div class="terminal-top"><div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>MARKET WORKSPACE</span><span class="terminal-tag">DEMO</span></div>
-        <div class="terminal-body">
-          <div class="chart-heading"><div><div class="chart-label">MARKET SNAPSHOT</div><div class="chart-symbol">Market <span>/ analysis</span></div></div><div class="chart-change">↗  +2.84%</div></div>
-          <div class="chart-frame"><img src="assets/market-chart.svg" alt="Illustrative candlestick chart with volume bars" width="480" height="230"></div>
-          <div class="chart-axis" aria-hidden="true"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
-          <div class="terminal-footer"><span><i></i> Sample data</span><span>1H INTERVAL</span></div>
-        </div>
-      </div>
-      <div class="terminal showcase-face showcase-back" aria-label="Illustrative development workspace" aria-hidden="true" inert>
-        <div class="terminal-top"><div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>DEVELOPMENT WORKSPACE</span><span class="terminal-tag">CODE</span></div>
-        <div class="terminal-body code-body">
-          <div class="chart-heading"><div><div class="chart-label">BACKEND SERVICE</div><div class="chart-symbol">Health <span>/ endpoint</span></div></div><div class="code-language">JS</div></div>
-          <pre class="code-editor" aria-label="Example Express health endpoint"><code><span data-line="01"><b>import</b> express <b>from</b> <em>"express"</em>;</span>
+      <div class="hero-showcase" data-hero-showcase>
+        <div class="flip-stage">
+        <div class="flip-inner">
+        <div class="terminal flip-face flip-front" data-flip-face="backend">
+          <div class="terminal-top"><div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>DEVELOPMENT WORKSPACE</span><span class="terminal-tag">CODE</span></div>
+          <div class="terminal-body code-body">
+            <div class="workspace-heading"><div><div class="workspace-label">BACKEND SERVICE</div><div class="workspace-title">Health <span>/ endpoint</span></div></div><div class="code-language">JS</div></div>
+            <pre class="code-editor" aria-label="Example Express health endpoint"><code><span data-line="01"><b>import</b> express <b>from</b> <em>"express"</em>;</span>
 <span data-line="02"><b>const</b> app = express();</span>
 <span data-line="03"> </span>
 <span data-line="04">app.<strong>get</strong>(<em>"/health"</em>, (req, res) =&gt; {</span>
@@ -61,13 +52,32 @@
 <span data-line="06">});</span>
 <span data-line="07"> </span>
 <span data-line="08">app.<strong>listen</strong>(3000);</span></code></pre>
-          <div class="terminal-footer"><span><i></i> Example service</span><span>NODE.JS / EXPRESS</span></div>
+            <div class="terminal-footer"><span><i></i> Example service</span><span>NODE.JS / EXPRESS</span></div>
+          </div>
         </div>
-      </div>
-        </div></div>
+        <div class="terminal flip-face flip-back" data-flip-face="ai" aria-hidden="true">
+          <div class="terminal-top"><div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>AI WORKSPACE</span><span class="terminal-tag">RAG</span></div>
+          <div class="terminal-body">
+            <div class="workspace-heading"><div><div class="workspace-label">RETRIEVAL-AUGMENTED GENERATION</div><div class="workspace-title">RAG <span>/ pipeline</span></div></div><div class="code-language">AI</div></div>
+            <div class="rag-pipeline" aria-label="RAG pipeline">
+              <div class="rag-label">01 / INDEXING</div>
+              <div class="rag-flow"><span>Documents</span><i aria-hidden="true">→</i><span>Chunks</span><i aria-hidden="true">→</i><span>Embeddings</span></div>
+              <div class="rag-connector" aria-hidden="true">↓</div>
+              <div class="rag-store">Vector store</div>
+              <div class="rag-label rag-query-label">02 / RETRIEVAL &amp; GENERATION</div>
+              <div class="rag-flow"><span>Query</span><i aria-hidden="true">→</i><span>Embed</span><i aria-hidden="true">→</i><span>Search store</span></div>
+              <div class="rag-flow rag-generation"><span>Context + query</span><i aria-hidden="true">→</i><span>LLM</span></div>
+              <div class="rag-connector" aria-hidden="true">↓</div>
+              <div class="rag-store">Grounded answer</div>
+            </div>
+            <div class="terminal-footer"><span><i></i> Example workflow</span><span>AI / RAG</span></div>
+          </div>
+        </div>
+        </div>
+        </div>
         <div class="showcase-controls">
-          <span class="showcase-indicator" aria-live="off"><i class="view-dot current"></i><i class="view-dot"></i><span data-view-label>Market view</span></span>
-          <div class="showcase-buttons"><button type="button" data-switch-view>Switch view</button><button type="button" data-toggle-motion aria-pressed="false">Pause motion</button></div>
+          <span class="showcase-position" data-showcase-position>01 / 02 · Backend</span>
+          <button class="showcase-next" type="button" data-showcase-next aria-label="Flip to AI development">Flip card <span aria-hidden="true">↻</span></button>
         </div>
       </div>
     </div></section>
@@ -75,11 +85,11 @@
       <div class="section-heading"><div><div class="eyebrow section-kicker"><span class="kicker-line"></span> 01 / ABOUT</div><h2>About me</h2></div></div>
       <div class="about-grid">
         <div class="about-copy">
-          <p>I’m Sekhar Adak, a backend developer and trader based in Haldia, West Bengal. I’m currently pursuing a B.Tech in Computer Science & Engineering at Haldia Institute of Technology.</p>
-          <p>I enjoy building server-side applications, designing APIs and working with databases. My projects span warehouse management, AI assistants and stock price prediction, bringing together my interests in software and markets.</p>
-          <p>During my web development internship at 1Stop.ai, I gained practical experience with full-stack applications and database management. I continue to explore backend engineering, AI and market analysis through projects and coursework.</p>
+          <p>I’m Sekhar Adak, a backend developer based in Haldia, West Bengal. I’m currently pursuing a B.Tech in Computer Science & Engineering at Haldia Institute of Technology.</p>
+          <p>I enjoy building server-side applications, designing APIs and working with databases. My projects span warehouse management, AI assistants and task management applications.</p>
+          <p>During my web development internship at 1Stop.ai, I gained practical experience with full-stack applications and database management. I continue to explore backend engineering and AI development through projects and coursework.</p>
         </div>
-        <div class="about-facts"><div class="card-category">AT A GLANCE</div><div><strong>3 years</strong><span>Development experience</span></div><div><strong>1 year</strong><span>Trading & market experience</span></div><div><strong>B.Tech CSE</strong><span>Haldia Institute of Technology</span></div></div>
+        <div class="about-facts"><div class="card-category">AT A GLANCE</div><div><strong>3 years</strong><span>Development experience</span></div><div><strong>AI / ML</strong><span>Project focus</span></div><div><strong>B.Tech CSE</strong><span>Haldia Institute of Technology</span></div></div>
       </div>
     </section>
     <section class="section wrap" id="experience">
@@ -91,10 +101,11 @@
           <p>Includes a web development internship at 1Stop.ai from 1 March to 30 April 2025, with practical work in full-stack development and database management.</p>
           <div class="tags"><span>Laravel</span><span>MySQL</span><span>JavaScript</span><span>HTML & CSS</span></div>
         </article>
-        <article class="experience-card trading-card">
-          <div class="card-top"><span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 15l5-5 4 3 7-9M15 4h6v6"/></svg></span><span class="card-index">MARKETS</span></div>
-          <div class="card-category">1 YEAR OF EXPERIENCE</div><h3>Trading & markets</h3>
-          <p>One year of trading experience in Bitcoin, gold, and Ethereum.</p>
+        <article class="experience-card ai-card">
+          <div class="card-top"><span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></span><span class="card-index">AI / ML</span></div>
+          <div class="card-category">PROJECT EXPERIENCE</div><h3>AI development</h3>
+          <p>Built AI projects including a RAG-powered knowledge assistant and a voice-enabled chatbot using open-source language models.</p>
+          <div class="tags"><span>RAG</span><span>LLMs</span><span>Python</span><span>Ollama</span></div>
         </article>
       </div>
     </section>
@@ -123,10 +134,10 @@
       </div>
     </div></section>
     <section class="section wrap" id="featured">
-      <div class="section-heading"><div><div class="eyebrow section-kicker"><span class="kicker-line"></span> 06 / PROJECTS</div><h2>Featured work</h2></div><a class="back-link" href="projects/index.html">View all 8 projects ↗</a></div>
+      <div class="section-heading"><div><div class="eyebrow section-kicker"><span class="kicker-line"></span> 06 / PROJECTS</div><h2>Featured work</h2></div><a class="back-link" href="projects/index.html">View all 7 projects ↗</a></div>
       <div class="skill-groups">
         <article class="experience-card"><div class="card-category">BACKEND</div><h3>Warenex</h3><p>Electronics warehouse management with role-based access and inventory workflows.</p><a class="text-link" href="projects/index.html#warenex">View project ↗</a></article>
-        <article class="experience-card"><div class="card-category">MARKETS</div><h3>Stock Price Prediction</h3><p>LSTM-based forecasting with moving averages and interactive visualizations.</p><a class="text-link" href="projects/index.html#stock">View project ↗</a></article>
+        <article class="experience-card"><div class="card-category">AI / ML</div><h3>AI Voice Chatbot</h3><p>A voice-enabled chatbot built with open-source language models, Whisper and Ollama.</p><a class="text-link" href="projects/index.html#voice-chatbot">View project ↗</a></article>
         <article class="experience-card"><div class="card-category">AI / ML</div><h3>SupportIQ</h3><p>A RAG-powered assistant for private knowledge bases and document queries.</p><a class="text-link" href="projects/index.html#supportiq">View project ↗</a></article>
       </div>
     </section>

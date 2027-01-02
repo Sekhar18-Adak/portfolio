@@ -48,172 +48,44 @@ document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
 
-// A fixed canvas keeps the market animation visible on every page.
+// The coding background runs on every page.
 const backgroundPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 let savedMotionPause = false;
 try { savedMotionPause = localStorage.getItem("portfolio-motion-paused") === "true"; } catch {}
 let motionPaused = backgroundPreference.matches || savedMotionPause;
 const siteBackground = createSiteBackground();
-let syncHeroMotion = () => {};
-let updateGlobalMotionControl = () => {};
-const syncRoleAnimation = createRoleAnimation(document.querySelector("[data-role-text]"));
-
-function rememberMotionPause() {
-  try { localStorage.setItem("portfolio-motion-paused", String(motionPaused)); } catch {}
-}
 
 function syncBackgroundMotion() {
   document.documentElement.classList.toggle("motion-paused", motionPaused);
   siteBackground?.setRunning(!motionPaused && !document.hidden);
-  updateGlobalMotionControl();
-  syncRoleAnimation();
+  updateMotionControl();
+  document.dispatchEvent(new Event("portfolio-motion-change"));
 }
 
+let updateMotionControl = () => {};
 document.addEventListener("visibilitychange", syncBackgroundMotion);
-syncBackgroundMotion();
-
-// The two sides share one motion control, including the background animation.
-const hero = document.querySelector(".hero");
-const showcase = document.querySelector(".hero-showcase");
-if (hero && showcase) {
-  const rotor = showcase.querySelector(".showcase-rotor");
-  const stage = showcase.querySelector(".showcase-stage");
-  const front = showcase.querySelector(".showcase-front");
-  const back = showcase.querySelector(".showcase-back");
-  const dots = [...showcase.querySelectorAll(".view-dot")];
-  const label = showcase.querySelector("[data-view-label]");
-  const motionButton = showcase.querySelector("[data-toggle-motion]");
-  let development = false;
-  let visible = true;
-  let timer;
-  let scrollFlipping = false;
-  let scrollTriggered = false;
-  let scrollMidpoint;
-  let scrollFinish;
-  let scrollTarget;
-  let lastScrollY = window.scrollY;
-
-  function showView(nextDevelopment) {
-    development = nextDevelopment;
-    rotor.classList.toggle("is-development", development);
-    front.setAttribute("aria-hidden", String(development));
-    back.setAttribute("aria-hidden", String(!development));
-    front.inert = development;
-    back.inert = !development;
-    dots.forEach((dot, index) => dot.classList.toggle("current", index === Number(development)));
-    label.textContent = development ? "Development view" : "Market view";
-  }
-
-  function restartRotation() {
-    window.clearInterval(timer);
-    if (motionPaused || !visible || document.hidden || scrollFlipping) return;
-    timer = window.setInterval(() => {
-      showView(!development);
-    }, 6000);
-  }
-
-  function finishScrollFlip() {
-    if (!scrollFlipping) return;
-    window.clearTimeout(scrollMidpoint);
-    window.clearTimeout(scrollFinish);
-    showView(scrollTarget);
-    stage.classList.remove("is-scroll-flipping");
-    scrollFlipping = false;
-    restartRotation();
-  }
-
-  function startScrollFlip() {
-    scrollFlipping = true;
-    scrollTarget = !development;
-    window.clearInterval(timer);
-    stage.classList.add("is-scroll-flipping");
-    showcase.classList.add("is-scroll-lowered");
-    // Change the visible side as the card turns edge-on.
-    scrollMidpoint = window.setTimeout(() => showView(scrollTarget), 380);
-    scrollFinish = window.setTimeout(finishScrollFlip, 820);
-  }
-
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY;
-    if (y <= 8) {
-      finishScrollFlip();
-      scrollTriggered = false;
-      showcase.classList.remove("is-scroll-lowered");
-    } else if (y > 24 && y > lastScrollY && !scrollTriggered) {
-      const bounds = stage.getBoundingClientRect();
-      if (motionPaused || backgroundPreference.matches) scrollTriggered = true;
-      else if (bounds.top < window.innerHeight && bounds.bottom > 100) {
-        scrollTriggered = true;
-        startScrollFlip();
-      }
-    }
-    lastScrollY = y;
-  }, { passive: true });
-
-  showcase.querySelector("[data-switch-view]").addEventListener("click", () => {
-    finishScrollFlip();
-    showView(!development);
-    restartRotation();
-  });
-
-  function updateMotionButton() {
-    motionButton.textContent = motionPaused ? "Resume motion" : "Pause motion";
-    motionButton.setAttribute("aria-pressed", String(motionPaused));
-  }
-
-  function syncMotion() {
-    if (motionPaused) finishScrollFlip();
-    syncBackgroundMotion();
-    updateMotionButton();
-    restartRotation();
-  }
-  syncHeroMotion = syncMotion;
-
-  motionButton.addEventListener("click", () => {
-    motionPaused = !motionPaused;
-    savedMotionPause = motionPaused;
-    rememberMotionPause();
-    syncMotion();
-  });
-  backgroundPreference.addEventListener("change", (event) => {
-    motionPaused = event.matches || savedMotionPause;
-    syncMotion();
-  });
-  document.addEventListener("visibilitychange", syncMotion);
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncMotion();
-    });
-    observer.observe(hero);
-  }
-  syncMotion();
-} else {
-  backgroundPreference.addEventListener("change", (event) => {
-    motionPaused = event.matches || savedMotionPause;
-    syncBackgroundMotion();
-  });
-}
+backgroundPreference.addEventListener("change", (event) => {
+  motionPaused = event.matches || savedMotionPause;
+  syncBackgroundMotion();
+});
 
 if (siteBackground) {
   const control = document.createElement("button");
   control.type = "button";
   control.className = "background-toggle";
-  function updateControl() {
+  updateMotionControl = () => {
     control.textContent = motionPaused ? "Resume motion" : "Pause motion";
     control.setAttribute("aria-pressed", String(motionPaused));
-  }
-  updateGlobalMotionControl = updateControl;
+  };
   control.addEventListener("click", () => {
     motionPaused = !motionPaused;
     savedMotionPause = motionPaused;
-    rememberMotionPause();
+    try { localStorage.setItem("portfolio-motion-paused", String(motionPaused)); } catch {}
     syncBackgroundMotion();
-    syncHeroMotion();
   });
-  updateControl();
   document.body.append(control);
 }
+syncBackgroundMotion();
 
 // Reveal content as it enters the viewport. Without JavaScript it remains visible.
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -232,62 +104,8 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
   });
 }
 
-function createRoleAnimation(text) {
-  if (!text) return () => {};
-  const host = text.closest(".hero-title-accent");
-  const roles = ["Backend Developer", "Market Enthusiast"];
-  let roleIndex = 0, length = roles[0].length, deleting = true;
-  let running = null, visible = true, timer;
-
-  function tick() {
-    if (!running) return;
-    if (deleting) {
-      length -= 1;
-      text.textContent = roles[roleIndex].slice(0, length);
-      if (length === 0) {
-        roleIndex = (roleIndex + 1) % roles.length;
-        deleting = false;
-        timer = window.setTimeout(tick, 200);
-      } else timer = window.setTimeout(tick, 45);
-    } else {
-      length += 1;
-      text.textContent = roles[roleIndex].slice(0, length);
-      if (length === roles[roleIndex].length) {
-        deleting = true;
-        timer = window.setTimeout(tick, 2400);
-      } else timer = window.setTimeout(tick, 75);
-    }
-  }
-
-  function sync() {
-    const enabled = !motionPaused && !backgroundPreference.matches && !document.hidden && visible;
-    if (enabled === running) return;
-    running = enabled;
-    window.clearTimeout(timer);
-    host.classList.toggle("is-typing", enabled);
-    if (!enabled) {
-      text.textContent = backgroundPreference.matches ? roles.join(" & ") : roles[roleIndex];
-      return;
-    }
-    roleIndex = 0;
-    length = roles[0].length;
-    deleting = true;
-    text.textContent = roles[0];
-    timer = window.setTimeout(tick, 2400);
-  }
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    });
-    observer.observe(host);
-  }
-  return sync;
-}
-
 function createSiteBackground() {
-  const canvas = document.querySelector(".hero-background") || document.createElement("canvas");
+  const canvas = document.querySelector(".site-background") || document.createElement("canvas");
   const context = canvas.getContext("2d");
   if (!context) return null;
   canvas.className = "site-background";
@@ -303,7 +121,7 @@ function createSiteBackground() {
     const scroll = window.scrollY || 0;
     const parallax = scroll * 0.35;
 
-    // Fine chart grid that follows the page as it scrolls.
+    // A subtle grid follows the page as it scrolls.
     context.lineWidth = 1;
     context.strokeStyle = "rgba(112, 169, 190, .065)";
     context.beginPath();
@@ -318,42 +136,34 @@ function createSiteBackground() {
     }
     context.stroke();
 
-    // Scrolling OHLC candles with wicks, alternating between rises and falls.
-    const step = width < 600 ? 22 : 26;
-    const drift = elapsed * 7;
-    const firstIndex = Math.floor(drift / step);
-    const shift = drift % step;
-    const bandHeight = 350;
-    const firstBand = Math.floor(parallax / bandHeight) - 1;
-    const lastBand = Math.ceil((parallax + height) / bandHeight);
-    function price(index, band) {
-      return 175 + Math.sin(index * .17 + band * 1.8) * 47
-        + Math.sin(index * .51 + band * .7) * 17
-        + Math.sin(index * 1.37 + band) * 8;
-    }
-    for (let band = firstBand; band <= lastBand; band += 1) {
-      const base = band * bandHeight - parallax;
-      for (let column = -1; column <= Math.ceil(width / step) + 1; column += 1) {
-        const index = firstIndex + column;
-        const x = column * step - shift;
-        const open = base + price(index - 1, band);
-        const close = base + price(index, band);
-        const wick = 4 + Math.abs(Math.sin(index * 2.3 + band)) * 8;
-        const edge = Math.abs(x / width * 2 - 1);
-        const alpha = .13 + Math.min(edge, 1) * .12;
-        const color = close < open ? `rgba(85, 230, 194, ${alpha})` : `rgba(235, 112, 112, ${alpha})`;
-        context.strokeStyle = color;
-        context.fillStyle = color;
-        context.lineWidth = 1.3;
-        context.beginPath();
-        context.moveTo(x, Math.min(open, close) - wick);
-        context.lineTo(x, Math.max(open, close) + wick);
-        context.stroke();
-        context.fillRect(x - 4, Math.min(open, close), 8, Math.max(2, Math.abs(open - close)));
-      }
+    // Slowly drifting source-code lines in the background.
+    const snippets = [
+      ["const ", "app = express();"],
+      ["async function ", "handleRequest(req) {"],
+      ["await ", "db.query(sql);"],
+      ["return ", "res.json({ status: \"ok\" });"],
+      ["export default ", "router;"],
+      ["router.get", "(\"/health\", handler);"],
+      ["const ", "result = await service.run();"],
+      ["try ", "{ await next(); } catch (error) {"]
+    ];
+    context.font = "12px Consolas, monospace";
+    const rowHeight = 88;
+    const firstRow = Math.floor(parallax / rowHeight) - 1;
+    const lastRow = Math.ceil((parallax + height) / rowHeight);
+    for (let row = firstRow; row <= lastRow; row += 1) {
+      const parts = snippets[((row % snippets.length) + snippets.length) % snippets.length];
+      const lineWidth = (parts[0].length + parts[1].length) * 7.3;
+      const range = width + lineWidth + 40;
+      const x = ((row * 137 + elapsed * 4) % range + range) % range - lineWidth;
+      const y = row * rowHeight - parallax + 38;
+      context.fillStyle = "rgba(151, 136, 235, .19)";
+      context.fillText(parts[0], x, y);
+      context.fillStyle = "rgba(85, 230, 194, .17)";
+      context.fillText(parts[1], x + parts[0].length * 7.3, y);
     }
 
-    // Sparse binary streams remain behind the page content.
+    // Sparse binary streams add movement without covering the content.
     context.font = "11px Consolas, monospace";
     for (let x = 18, column = 0; x < width; x += 105, column += 1) {
       const range = height + 100;
@@ -400,4 +210,101 @@ function createSiteBackground() {
     }
   };
 }
+
+// Keep the role text and the two workspace faces in sync.
+function initializeHeroShowcase() {
+  const showcase = document.querySelector("[data-hero-showcase]");
+  if (!showcase) return;
+  const role = document.querySelector("[data-role-text]");
+  const faces = [...showcase.querySelectorAll("[data-flip-face]")];
+  const next = showcase.querySelector("[data-showcase-next]");
+  const position = showcase.querySelector("[data-showcase-position]");
+  const roles = ["Backend Developer", "AI Engineer"];
+  const labels = ["Backend", "AI development"];
+  let current = 0;
+  let visible = true;
+  let autoTimer;
+  let typingTimer;
+  let scrollEndTimer;
+  let lastScroll = window.scrollY;
+  let scrollDistance = 0;
+  let scrollTriggered = false;
+  let lastFlip = -Infinity;
+
+  function animateRole(text) {
+    window.clearTimeout(typingTimer);
+    if (motionPaused || !visible || document.hidden) {
+      role.textContent = text;
+      return;
+    }
+    function typeNext() {
+      const existing = role.textContent;
+      if (existing === text) return;
+      if (existing.length && !text.startsWith(existing)) {
+        role.textContent = existing.slice(0, -1);
+        typingTimer = window.setTimeout(typeNext, 24);
+      } else {
+        role.textContent = text.slice(0, existing.length + 1);
+        typingTimer = window.setTimeout(typeNext, 42);
+      }
+    }
+    typeNext();
+  }
+
+  function scheduleFlip() {
+    window.clearTimeout(autoTimer);
+    if (visible && !document.hidden && !motionPaused) {
+      autoTimer = window.setTimeout(() => flip(), 5000);
+    }
+  }
+
+  function flip() {
+    current = 1 - current;
+    lastFlip = performance.now();
+    showcase.classList.toggle("show-ai", current === 1);
+    faces.forEach((face, index) => face.setAttribute("aria-hidden", String(index !== current)));
+    position.textContent = `0${current + 1} / 02 · ${labels[current]}`;
+    next.setAttribute("aria-label", `Flip to ${labels[1 - current]}`);
+    animateRole(roles[current]);
+    scheduleFlip();
+  }
+
+  next.addEventListener("click", flip);
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    const distance = Math.abs(y - lastScroll);
+    lastScroll = y;
+    if (!visible || motionPaused || !distance) return;
+    scrollDistance += distance;
+    if (!scrollTriggered && scrollDistance >= 65 && performance.now() - lastFlip > 800) {
+      scrollTriggered = true;
+      flip();
+    }
+    window.clearTimeout(scrollEndTimer);
+    scrollEndTimer = window.setTimeout(() => {
+      scrollDistance = 0;
+      scrollTriggered = false;
+    }, 200);
+  }, { passive: true });
+
+  function updatePlayback() {
+    if (motionPaused || document.hidden || !visible) {
+      window.clearTimeout(typingTimer);
+      role.textContent = roles[current];
+    }
+    scheduleFlip();
+  }
+  document.addEventListener("portfolio-motion-change", updatePlayback);
+  document.addEventListener("visibilitychange", updatePlayback);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updatePlayback();
+    }, { threshold: 0.15 });
+    observer.observe(showcase);
+  }
+  scheduleFlip();
+}
+
+initializeHeroShowcase();
 

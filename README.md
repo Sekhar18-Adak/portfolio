@@ -9,7 +9,7 @@ Open `index.html` in your browser. The project library and contact form are link
 ## Files
 
 - `index.html` contains the overview, About section, experience, education, skills, courses and contact links.
-- `projects/index.html` contains the eight project cards and repository links.
+- `projects/index.html` contains the seven project cards and repository links.
 - `contact/index.html` contains the contact form UI and social links.
 - `css/main.css` and `css/projects.css` contain the styles.
 - `js/main.js` and `js/projects.js` handle browser interactions.
@@ -17,4 +17,4 @@ Open `index.html` in your browser. The project library and contact form are link
 
 The contact form submits to Web3Forms using the access key in `contact/index.html`. Visitors can also use the email link to contact you.
 
-The hero alternates between market and development views. Visitors can switch views manually or pause motion. Reduced-motion preferences are respected by default.
+The hero features a backend workspace. A coding-themed background and scroll reveals run across the site. Visitors can pause motion, and reduced-motion preferences are respected by default.
